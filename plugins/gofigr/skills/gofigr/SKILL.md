@@ -1,7 +1,7 @@
 ---
 name: gofigr
-description: Publish figures and data assets to GoFigr (gofigr.io) from Python or R, including Clean Room reproducible functions. Use when GoFigr, gofigR, or clean room comes up, or when versioning a plot.
-when_to_use: Also triggers on `%load_ext gofigr`, `@reproducible`, "track this CSV as an asset", "why isn't my figure showing up in GoFigr", and any edit to a file that already imports gofigr or gofigR.
+description: Publish figures and data assets to GoFigr (gofigr.io) from Python or R, including Clean Room reproducible functions. Use when GoFigr, gofigR, or clean room comes up, when versioning a plot, or when building on a figure that came from GoFigr (porting, extending, or turning it into a report or Shiny app).
+when_to_use: Also triggers on `%load_ext gofigr`, `@reproducible`, "track this CSV as an asset", "why isn't my figure showing up in GoFigr", "turn this GoFigr figure into a Shiny app", any work that starts from a figure or code read through GoFigr's MCP tools (`get_revision`, `get_code`), and any edit to a file that already imports gofigr or gofigR.
 ---
 
 # GoFigr
@@ -13,13 +13,17 @@ GoFigr versions figures with the code, data, and environment that produced them.
 | Situation | Read |
 |---|---|
 | Python — Jupyter, scripts, asset tracking | [references/python.md](references/python.md) |
-| R — RMarkdown, scripts, RStudio, asset tracking | [references/r.md](references/r.md) |
+| R — RMarkdown, scripts, RStudio, Shiny, asset tracking | [references/r.md](references/r.md) |
 | Python `@reproducible` / clean room | [references/cleanroom-python.md](references/cleanroom-python.md) |
 | R `reproducible()` / clean room | [references/cleanroom-r.md](references/cleanroom-r.md) |
 
 Read only the file(s) you need. Don't guess at API shapes — the two clients differ in ways that are easy to get wrong (R has no `publisher=` argument; Python has no `packages=` character vector).
 
 ## Rules that apply everywhere
+
+**GoFigr is a destination, not only a source.** When you read a figure or its code from GoFigr (through the MCP tools or the web app) and write new code from it, that code publishes its figures back. Keep the `publish()` call of code you port; never strip it. Publish a variant of an existing figure as a new revision of that same figure, so it sits next to its source: target the figure's API ID in Python, or use the same `figure_name` in the same analysis in R. The MCP tools `get_revision` and `get_code` return a `build_on` block with these calls filled in.
+
+**Know where you are publishing.** The client's server and workspace come from `~/.gofigr` or `GF_URL` / `GF_WORKSPACE`, which can differ from the server an MCP connection reads from (its `whoami` reports `api_url`). If they differ, or you cannot tell, ask the user before running code that publishes. Do not print `~/.gofigr`: it holds credentials.
 
 **Never hardcode credentials.** Auth comes from `~/.gofigr` (written by the `gfconfig` wizard) or from `GF_API_KEY` / `GF_USERNAME` + `GF_PASSWORD` in the environment. If a user has not configured GoFigr, tell them to run `gfconfig` (Python) or `gofigR::gfconfig()` (R) rather than writing a key into a file.
 

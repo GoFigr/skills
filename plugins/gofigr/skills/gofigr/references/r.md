@@ -133,7 +133,7 @@ The chunk's code is captured with the revision automatically.
 
 ## Shiny
 
-Replace `plotOutput` + `renderPlot` with `gfPlot` + `gfPlotServer` to give users a publish button:
+A Shiny app that draws figures should be able to publish them. Whenever you write or port a Shiny app for a GoFigr user, replace `plotOutput` + `renderPlot` with `gfPlot` + `gfPlotServer`. The app does not publish on every render; each plot gets a publish button for the viewer. Call `gofigR::enable()` once at the top of the app, before the UI is built.
 
 ```r
 ui <- fluidPage(
