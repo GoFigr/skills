@@ -75,7 +75,7 @@ publish({
 }, data = pressure, figure_name = "Pressure vs temperature")
 ```
 
-The optional `data` argument attaches a dataset to the figure; it is stored as `.RDS` under the revision's files.
+The optional `data` argument attaches a dataset to the figure. A data frame or matrix is stored as a table (Parquet), which GoFigr can preview and other tools can read; any other object is stored as `data.RDS` under the revision's files. For a ggplot with no `data` argument, the plot's own data frame is attached automatically. A data frame over 100 MB is skipped with a warning.
 
 ### publish() parameters
 
@@ -83,7 +83,7 @@ The optional `data` argument attaches a dataset to the figure; it is stored as `
 |---|---|---|
 | `plot_obj` | — | plot object or a `{ ... }` expression |
 | `figure_name` | inferred from the plot title | see the naming warning below |
-| `data` | `NULL` | saved with the revision as `.RDS` |
+| `data` | `NULL` | data frame or matrix: saved as a Parquet table; anything else: saved as `data.RDS` |
 | `metadata` | execution context | named list |
 | `image_formats` | `c("eps")` | PNG is always produced |
 | `show` | `TRUE` | display the figure after publishing |
