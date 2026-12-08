@@ -6,7 +6,7 @@ when_to_use: Also triggers on `%load_ext gofigr`, `@reproducible`, "track this C
 
 # GoFigr
 
-GoFigr versions figures with the code, data, and environment that produced them. Two client libraries: `gofigr` (Python, ≥2.3.3) and `gofigR` (R, ≥2.0.2).
+GoFigr versions figures with the code, data, and environment that produced them. Two client libraries: `gofigr` (Python, ≥2.3.5) and `gofigR` (R, ≥2.0.2).
 
 ## Route first
 
@@ -18,6 +18,8 @@ GoFigr versions figures with the code, data, and environment that produced them.
 | R `reproducible()` / clean room | [references/cleanroom-r.md](references/cleanroom-r.md) |
 
 Read only the file(s) you need. Don't guess at API shapes — the two clients differ in ways that are easy to get wrong (R has no `publisher=` argument; Python has no `packages=` character vector).
+
+**Check the Python client version first.** These instructions need `gofigr` 2.3.5 or later. If `pip show gofigr` reports an older version, upgrade with `pip install -U gofigr` (ask first if the environment is shared or pinned).
 
 ## Rules that apply everywhere
 

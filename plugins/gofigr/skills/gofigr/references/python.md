@@ -1,6 +1,6 @@
 # GoFigr — Python
 
-Package: `gofigr` (pip install gofigr). Verified against 2.3.3.
+Package: `gofigr` (`pip install -U gofigr`). Requires 2.3.5 or later; `use_asset` below does not exist before it.
 
 ## Configuration
 
@@ -144,6 +144,19 @@ gf.sync.sync("data/penguins.csv")            # sync without reading
 with gf.sync.open("data/raw.txt") as f: ...  # drop-in for open()
 gf.sync.revisions                            # every asset revision synced this session
 ```
+
+### Data that is already in GoFigr: `use_asset`
+
+When the input is an asset revision that already exists in GoFigr (for example one listed under `assets` by the MCP tool `get_revision`), do not download it by hand and re-sync it. `use_asset` writes the file locally and registers that exact revision as an input of every figure published afterwards, without re-hashing or re-uploading:
+
+```python
+from gofigr.jupyter import use_asset
+
+path = use_asset("<asset revision API ID>")   # ./data/<original file name>
+df = pd.read_csv(path)
+```
+
+Signature: `use_asset(revision, path=None, directory="data", quiet=False)`. A file already there with the right digest is reused. It needs the Jupyter extension to be loaded (`%load_ext gofigr`); it is not available to a plain script that uses `Publisher`.
 
 Only swap in a GoFigr reader where the file genuinely feeds the analysis. Rewriting every `pd.read_csv` in a codebase is rarely what the user wants — ask first if it is more than a few call sites.
 

@@ -1,7 +1,7 @@
 {
   "name": "gofigr",
   "description": "Publish figures and data assets to GoFigr from Python and R, including Clean Room reproducible functions.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": {
     "name": "GoFigr",
     "email": "support@gofigr.io",
