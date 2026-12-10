@@ -12,6 +12,8 @@ The R API differs from Python's in three ways worth memorizing:
 
 The function body cannot see anything from the global environment. Everything arrives as a parameter or comes from a package named in `packages`.
 
+Name every package the body uses in `packages`, including ones it reaches with `library()` or `pkg::` inside the body. Only the packages listed there are recorded with the figure and installed when GoFigr Studio re-runs it; anything else fails there with "there is no package called ...".
+
 ```r
 # WRONG — `my_data` is a global, dplyr is never declared
 reproducible(

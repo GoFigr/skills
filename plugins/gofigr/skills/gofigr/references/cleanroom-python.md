@@ -6,7 +6,7 @@
 
 This is the constraint that breaks generated code most often:
 
-**The function body cannot reference notebook globals, module-level variables, or imports made outside it.** Everything it needs arrives as a parameter or comes from a declared package. Write the function as if it lived in an empty file.
+**The function body cannot reference notebook globals, module-level variables, or imports made outside it.** Everything it needs arrives as a parameter or comes from a declared package (see [Packages](#packages): declare them, do not import them in the body).
 
 ```python
 # WRONG — `penguins` and `THRESHOLD` are notebook globals
@@ -111,6 +111,25 @@ Outside Jupyter, `interactive=True` warns and runs non-interactively.
 ## Packages
 
 Defaults available inside every clean room: `pd` (pandas), `np` (numpy), `plt` (matplotlib.pyplot), `sns` (seaborn).
+
+**Declare every other package in `packages=`. Do not `import` inside the function body.** A declared package is recorded with the figure, with its version, and GoFigr Studio installs it before it re-runs the figure. An `import` inside the body records nothing: the function works where it was written, because the package happens to be installed there, and fails with `ModuleNotFoundError` when anyone re-runs it in Studio. Newer versions of the client warn when they see one.
+
+```python
+# WRONG — scikit-learn is imported in the body, so it is not recorded
+@reproducible
+def roc(data):
+    from sklearn.metrics import roc_curve
+    fpr, tpr, _ = roc_curve(data["y_true"], data["y_proba"])
+    plt.plot(fpr, tpr)
+
+# RIGHT — declared, and used through its alias
+@reproducible(packages={"metrics": "sklearn.metrics"})
+def roc(data):
+    fpr, tpr, _ = metrics.roc_curve(data["y_true"], data["y_proba"])
+    plt.plot(fpr, tpr)
+```
+
+The defaults need no import either: use `plt`, `pd`, `np` and `sns` directly. Standard-library imports in the body are fine.
 
 ```python
 @reproducible(packages={"gg": "plotnine"})                       # merged with defaults
